@@ -1,0 +1,26 @@
+
+-- Métricas Power BI para E-commerce
+
+Receita Total =
+SUM(ecommerce_raw[revenue])
+
+Ticket Médio =
+DIVIDE([Receita Total], DISTINCTCOUNT(ecommerce_raw[order_id]))
+
+Total de Pedidos =
+DISTINCTCOUNT(ecommerce_raw[order_id])
+
+Funil - Sessões >
+SUM(ecommerce_raw[sessions])
+
+Funil - Adicionados ao Carrinho >
+SUM(ecommerce_raw[added_to_cart])
+
+Funil - Conversões >
+[Total de Pedidos]
+
+Taxa de Conversão =
+DIVIDE([Total de Pedidos], [Funil - Sessões])
+
+Receita por País =
+SUM(ecommerce_raw[revenue])
